@@ -1,0 +1,44 @@
+.image-container {
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    position: relative;
+}
+
+.image-container img {
+    width: 100%;
+    height: auto;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.image-container img.lazyload {
+    opacity: 1;
+}
+
+/* Preload images for improved loading experience */
+@media (prefers-reduced-motion: no-preference) {
+    img {
+        visibility: hidden;
+    }
+    img[src][data-src]:not(.lazyload) {
+        visibility: visible;
+    }
+}
+
+/* CSS for Image Loading and Flicker Fix */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    transition: all 0.3s ease;
+}
+
+/* Add Lazy Loading Support */
+img[data-src] {
+    opacity: 0;
+}
+
+img[data-src].loaded {
+    opacity: 1;
+}
